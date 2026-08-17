@@ -5,6 +5,7 @@ const STATUS = {
   NU: "pending", "NOT UPDATED": "pending", E: "excused", EXEMPTION: "excused",
   L: "excused", "LATE ADMISSION": "excused"
 };
+const ATTENDANCE_TARGET = 80;
 
 const elements = {
   file: document.querySelector("#pdf-file"), dropZone: document.querySelector("#drop-zone"),
@@ -146,8 +147,8 @@ function renderRows(subjects) {
   elements.rows.replaceChildren(...visible.map((subject) => {
     const row = document.createElement("tr");
     const percent = subject.percent === null ? "--" : `${subject.percent.toFixed(1)}%`;
-    const state = subject.percent === null ? "neutral" : subject.percent >= 75 ? "good" : subject.percent >= 65 ? "watch" : "low";
-    row.innerHTML = `<th scope="row">${escapeHtml(subject.name)}</th><td>${subject.total}</td><td>${subject.present}</td><td>${subject.absent}</td><td>${subject.pending}</td><td><span class="percentage ${state}">${percent}</span></td><td>${renderMissableLectures(subject)}</td>`;
+    const state = subject.percent === null ? "neutral" : subject.percent >= ATTENDANCE_TARGET ? "good" : subject.percent >= 70 ? "watch" : "low";
+    row.innerHTML = `<th scope="row">${escapeHtml(subject.name)}</th><td data-label="Lectures held">${subject.total}</td><td data-label="Present">${subject.present}</td><td data-label="Absent">${subject.absent}</td><td data-label="Pending">${subject.pending}</td><td data-label="Attendance"><span class="percentage ${state}">${percent}</span></td><td data-label="Can miss (80%)">${renderMissableLectures(subject)}</td>`;
     return row;
   }));
   if (!visible.length) elements.rows.innerHTML = '<tr><td colspan="7" class="empty">No matching subjects.</td></tr>';
@@ -155,8 +156,8 @@ function renderRows(subjects) {
 
 function renderMissableLectures(subject) {
   if (!subject.finalized) return '<span class="missable neutral">--</span>';
-  if (subject.percent < 75) return '<span class="missable below">Below 75%</span>';
-  const allowed = Math.floor((subject.present / 0.75) - subject.finalized + 1e-9);
+  if (subject.percent < ATTENDANCE_TARGET) return `<span class="missable below">Below ${ATTENDANCE_TARGET}%</span>`;
+  const allowed = Math.floor((subject.present / (ATTENDANCE_TARGET / 100)) - subject.finalized + 1e-9);
   return `<span class="missable safe">${allowed} more</span>`;
 }
 

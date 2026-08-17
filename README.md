@@ -15,7 +15,7 @@ For local development, serve this folder with any basic static server, then visi
 - Present and Absent counts
 - Pending/unupdated count
 - Attendance percentage: Present / (Present + Absent)
-- Additional lectures you can miss while remaining at or above 75% attendance
+- Additional lectures you can miss while remaining at or above 80% attendance
 
 The parser removes attached class/batch labels such as `T5 7047` or `P5 7047`, so theory and practical entries with the same course name are shown together. “Not Updated” rows stay visible but do not affect the percentage until the college records their final status.
 
