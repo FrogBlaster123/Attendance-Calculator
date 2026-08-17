@@ -147,10 +147,17 @@ function renderRows(subjects) {
     const row = document.createElement("tr");
     const percent = subject.percent === null ? "--" : `${subject.percent.toFixed(1)}%`;
     const state = subject.percent === null ? "neutral" : subject.percent >= 75 ? "good" : subject.percent >= 65 ? "watch" : "low";
-    row.innerHTML = `<th scope="row">${escapeHtml(subject.name)}</th><td>${subject.total}</td><td>${subject.present}</td><td>${subject.absent}</td><td>${subject.pending}</td><td><span class="percentage ${state}">${percent}</span></td>`;
+    row.innerHTML = `<th scope="row">${escapeHtml(subject.name)}</th><td>${subject.total}</td><td>${subject.present}</td><td>${subject.absent}</td><td>${subject.pending}</td><td><span class="percentage ${state}">${percent}</span></td><td>${renderMissableLectures(subject)}</td>`;
     return row;
   }));
-  if (!visible.length) elements.rows.innerHTML = '<tr><td colspan="6" class="empty">No matching subjects.</td></tr>';
+  if (!visible.length) elements.rows.innerHTML = '<tr><td colspan="7" class="empty">No matching subjects.</td></tr>';
+}
+
+function renderMissableLectures(subject) {
+  if (!subject.finalized) return '<span class="missable neutral">--</span>';
+  if (subject.percent < 75) return '<span class="missable below">Below 75%</span>';
+  const allowed = Math.floor((subject.present / 0.75) - subject.finalized + 1e-9);
+  return `<span class="missable safe">${allowed} more</span>`;
 }
 
 function escapeHtml(value) {

@@ -16,3 +16,8 @@ button,input { font:inherit; }
 .help-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; padding:84px 9%; }.help-grid h2 { font-size:37px; letter-spacing:-1.5px; }.help-copy { color:var(--muted); font-size:14px; line-height:1.75; }.help-copy p { margin:0 0 16px; }
 @media (max-width:760px) { .page-shell { width:min(100% - 28px,1140px); padding-top:18px; }.hero { min-height:380px; padding:78px 0 38px; }.privacy-note { position:static; margin-top:31px; }.upload-panel,.help-grid { grid-template-columns:1fr; gap:26px; }.upload-panel { padding:30px 24px; }.summary-grid { grid-template-columns:repeat(2,1fr); }.table-card { padding:24px 17px; }.table-heading,.report-bar { align-items:start; flex-direction:column; }.help-grid { padding:62px 5%; }.help-grid h2 { font-size:32px; } }
 @media (max-width:420px) { .summary-grid { grid-template-columns:1fr; }.hero h1 { font-size:48px; } }
+
+.missable { display:inline-block; min-width:58px; padding:5px 8px; border-radius:100px; text-align:center; font:500 11px/1 'DM Mono',monospace; }
+.missable.safe { color:#17613c; background:#dff3e5; }
+.missable.below { color:#8a3328; background:#f8ded8; }
+.missable.neutral { color:#666; background:#eeeae1; }
