@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Private, browser-based attendance PDF analyser." />
+    <title>Attendly - PDF attendance analyzer</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div class="brand"><span class="brand-mark">A</span> Attendly</div>
+        <div class="hero-copy">
+          <p class="eyebrow">ATTENDANCE, DECODED</p>
+          <h1>Your attendance,<br /><em>clearly counted.</em></h1>
+          <p class="intro">Upload a detailed college attendance report to see every subject, every lecture, and your current percentage - entirely in your browser.</p>
+        </div>
+        <div class="privacy-note"><span aria-hidden="true">&#128274;</span> Your PDF never leaves this device</div>
+      </header>
+
+      <section class="upload-panel" aria-labelledby="upload-title">
+        <div class="upload-copy">
+          <p class="eyebrow">START HERE</p>
+          <h2 id="upload-title">Add your attendance report</h2>
+          <p>Works with detailed, row-by-row PDF reports that include a course, date, and attendance status.</p>
+        </div>
+        <label class="drop-zone" id="drop-zone" for="pdf-file">
+          <input id="pdf-file" type="file" accept="application/pdf,.pdf" />
+          <span class="upload-icon" aria-hidden="true">&#8593;</span>
+          <span class="drop-title">Choose a PDF or drop it here</span>
+          <span class="drop-subtitle">PDF files only</span>
+        </label>
+      </section>
+
+      <section id="message" class="message" aria-live="polite" hidden></section>
+
+      <section id="results" hidden aria-live="polite">
+        <div class="report-bar">
+          <div>
+            <p class="eyebrow">YOUR REPORT</p>
+            <h2 id="report-name">Attendance summary</h2>
+            <p id="report-meta" class="muted"></p>
+          </div>
+          <button id="reset-button" class="text-button" type="button">Analyze another PDF</button>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card"><span>SUBJECTS</span><strong id="subjects-count">0</strong></article>
+          <article class="summary-card"><span>LECTURES HELD</span><strong id="lectures-count">0</strong><small>Includes pending updates</small></article>
+          <article class="summary-card"><span>OVERALL ATTENDANCE</span><strong id="overall-percent">--</strong><small id="overall-detail">No finalized lectures</small></article>
+          <article class="summary-card warning"><span>NOT UPDATED</span><strong id="pending-count">0</strong><small>Excluded from percentage</small></article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-heading">
+            <div>
+              <p class="eyebrow">SUBJECT BREAKDOWN</p>
+              <h2>All subjects found in your PDF</h2>
+            </div>
+            <label class="search"><span aria-hidden="true">&#9906;</span><input id="subject-search" type="search" placeholder="Filter subjects" /></label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Subject</th><th scope="col">Lectures held</th><th scope="col">Present</th><th scope="col">Absent</th><th scope="col">Pending</th><th scope="col">Attendance</th></tr>
+              </thead>
+              <tbody id="subject-rows"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Attendance % = Present / (Present + Absent). “Not Updated” sessions are shown separately and excluded until your college finalizes them.</p>
+        </div>
+      </section>
+
+      <section id="help" class="help-grid">
+        <div><p class="eyebrow">HOW IT COUNTS</p><h2>Made for the detail pages colleges actually export.</h2></div>
+        <div class="help-copy"><p>Each row is treated as one lecture. The analyzer joins theory and practical entries that share the same subject name, then counts the status attached to each row.</p><p>If a PDF’s text is scanned as an image, use your college’s text-based export or run OCR first. You can reuse this page for future semesters - just upload the new report.</p></div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
